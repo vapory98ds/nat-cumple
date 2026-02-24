@@ -3,29 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Feliz Cumpleaños!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Feliz Cumpleaños Nat!</title>
     <style>
         :root {
             --bg-dark: #000000;
             --bg-image: url('https://i.pinimg.com/736x/aa/ab/5b/aaab5bdd33911b6022e4dfa9a74fd28d.jpg');
-            --bg-gradient: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
-            /* Neutral thin overlay */
+            --bg-gradient: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
             --accent: #d4af37;
-            /* Metallic Gold */
             --accent-light: #f9f295;
             --text-light: #ffffff;
-            --text-muted: rgba(255, 255, 255, 0.9);
-            /* Slightly clearer */
-            --glass: rgba(0, 0, 0, 0.7);
-            /* Darker card for contrast against clear image */
-            --glass-border: rgba(212, 175, 55, 0.3);
+            --text-muted: rgba(255, 255, 255, 0.85);
+            --glass: rgba(15, 15, 15, 0.8);
+            --glass-border: rgba(212, 175, 55, 0.4);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -36,18 +33,18 @@
             background-attachment: fixed;
             color: var(--text-light);
             font-family: 'Outfit', sans-serif;
-            overflow: hidden;
             height: 100vh;
+            /* Fallback */
+            height: 100dvh;
             width: 100vw;
+            overflow: hidden;
         }
 
-        /* Typography styles */
-        h1,
-        h2,
-        .premium-title {
+        h1, h2, .premium-title {
             font-family: 'Playfair Display', serif;
         }
 
+        /* Overlays */
         .overlay {
             position: fixed;
             top: 0;
@@ -67,41 +64,44 @@
 
         /* Splash Screen */
         #splash {
-            background: var(--bg-gradient);
+            background-image: var(--bg-gradient), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            text-align: center;
         }
 
         .splash-content {
-            text-align: center;
             padding: 2rem;
+            width: 100%;
         }
 
         .fade-in {
             opacity: 0;
             animation: fadeIn 2s forwards ease-in-out;
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
             font-weight: 300;
+            line-height: 1.4;
         }
 
         .premium-btn {
             background: transparent;
             border: 1px solid var(--accent);
             color: var(--accent);
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
+            padding: 1.2rem 2rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.4s ease;
-            border-radius: 4px;
-            position: relative;
-            overflow: hidden;
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
         }
 
-        .premium-btn:hover {
+        .premium-btn:active {
+            transform: scale(0.95);
             background: var(--accent);
-            color: var(--bg-dark);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            color: #000;
         }
 
         /* Video Section */
@@ -112,234 +112,176 @@
         #birthday-video {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain; /* Asegura que el video se vea entero en móvil */
         }
 
         .skip-btn {
             position: absolute;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            bottom: 40px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--accent);
             color: white;
-            padding: 0.5rem 1.5rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 20px;
-            cursor: pointer;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
-        }
-
-        .skip-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            z-index: 110;
         }
 
         /* Main Content & Card */
         main {
-            height: 100vh;
-            width: 100vw;
-            background: var(--bg-gradient);
+            height: 100%;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             opacity: 0;
             transition: opacity 2s ease;
-            position: relative;
+            padding: 20px;
+            overflow-y: auto; /* Permite scroll si el texto es largo en móvil */
         }
 
         main.active {
             opacity: 1;
         }
 
-        .card-container {
-            perspective: 1000px;
-            z-index: 10;
-        }
-
         .birthday-card {
-            width: 90vw;
-            max-width: 500px;
+            width: 100%;
+            max-width: 450px;
             background: var(--glass);
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border: 1px solid var(--glass-border);
-            padding: 3rem;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
-            position: relative;
-            transform: translateY(30px);
-        }
-
-        main.active .birthday-card {
-            animation: fadeUp 1.5s 0.5s forwards ease-out;
+            padding: 2.5rem 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            margin: auto; /* Centrado vertical */
         }
 
         .premium-title {
-            font-size: 3rem;
+            font-size: 2.2rem;
             color: var(--accent);
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
             text-align: center;
         }
 
         .divider {
-            width: 60px;
+            width: 50px;
             height: 2px;
             background: var(--accent);
-            margin: 1.5rem auto;
+            margin: 1.2rem auto;
         }
 
         .card-body {
             text-align: center;
-            line-height: 1.8;
+            line-height: 1.6;
         }
 
         .message {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
             font-weight: 300;
             color: var(--text-muted);
         }
 
-        .highlight {
-            font-size: 1.3rem;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
         .signature {
-            margin-top: 3rem;
+            margin-top: 2rem;
             text-align: center;
             font-style: italic;
+            font-size: 1.2rem;
             color: var(--accent);
-            font-family: 'Playfair Display', serif;
         }
 
         /* Particles */
         .particles {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
+            z-index: 1;
         }
 
         .particle {
             position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--accent);
+            width: 3px;
+            height: 3px;
+            background: var(--accent-light);
             border-radius: 50%;
-            bottom: -10px;
-            animation: drift 6s infinite linear;
+            animation: drift 8s infinite linear;
         }
 
-        /* Animations */
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes drift {
-            0% {
-                transform: translateY(0) rotate(0);
-            }
-
-            100% {
-                transform: translateY(-110vh) rotate(360deg);
-            }
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
         }
 
-        .hidden {
-            display: none;
-        }
+        .hidden { display: none; }
 
-        /* Mobile adjustments */
-        @media (max-width: 600px) {
-            .premium-title {
-                font-size: 2.2rem;
-            }
-
-            .birthday-card {
-                padding: 2rem;
-            }
+        /* Ajustes específicos para pantallas muy pequeñas */
+        @media (max-height: 650px) {
+            .birthday-card { padding: 1.5rem 1.2rem; }
+            .premium-title { font-size: 1.8rem; }
+            .message { font-size: 0.95rem; }
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Splash Screen -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mp3">
+    </audio>
+
     <div id="splash" class="overlay active">
         <div class="splash-content">
-            <h1 class="fade-in">Una sorpresa especial para ti...</h1>
-            <button id="start-btn" class="premium-btn">Comenzar Experiencia</button>
+            <h1 class="fade-in">Nat,<br>tengo una sorpresa especial para ti...</h1>
+            <button id="start-btn" class="premium-btn">Toca para abrir ✨</button>
         </div>
     </div>
 
-    <!-- Intro Video Section -->
     <div id="video-container" class="overlay">
-        <video id="birthday-video" playsinline>
-            <source
-                src="https://www.dropbox.com/scl/fi/pjk8cta2f306cwcp7vqx1/VID-20260223-WA0022_2.mp4?rlkey=1m5yic1jjce6cdcs8ere0gc6r&st=h0iv55wt&dl=1"
-                type="video/mp4">
-            Tu navegador no soporta el video.
+        <video id="birthday-video" playsinline webkit-playsinline>
+            <source src="https://www.dropbox.com/scl/fi/pjk8cta2f306cwcp7vqx1/VID-20260223-WA0022_2.mp4?rlkey=1m5yic1jjce6cdcs8ere0gc6r&st=h0iv55wt&raw=1" type="video/mp4">
+            Tu navegador no soporta video.
         </video>
-        <button id="skip-btn" class="skip-btn">Omitir</button>
+        <button id="skip-btn" class="skip-btn">Omitir video</button>
     </div>
 
-    <!-- Main Content / Birthday Card -->
     <main id="main-content" class="hidden">
         <div class="particles" id="particles"></div>
 
-        <div class="card-container">
-            <div class="birthday-card fade-up">
-                <div class="card-inner">
-                    <header>
-                        <h2 class="premium-title">¡Feliz Cumpleaños!</h2>
-                        <div class="divider"></div>
-                    </header>
+        <div class="birthday-card">
+            <header>
+                <h2 class="premium-title">¡Feliz Cumpleaños!</h2>
+                <div class="divider"></div>
+            </header>
 
-                    <div class="card-body">
-                        <p class="message" style="margin-bottom: 1.5rem;">
-                            Este es un día muy especial porque naciste tú, Nat. Me alegra mucho ser tu amigo; te aprecio
-                            demasiado. Aunque me hubiese gustado ser un amigo más presente para ti, las circunstancias
-                            me lo impidieron. Aun así, siempre te he llevado en mi corazón y te he admirado como la gran
-                            amiga que eres.
-                        </p>
-                        <p class="message" style="margin-bottom: 1.5rem;">
-                            Siempre estaré orgulloso de ti, bro. Se te quiere mucho y quiero que sepas que siempre
-                            puedes contar conmigo. ¡Feliz cumple! Espero que cumplas muchos años más y que todo lo que
-                            te propongas se haga realidad.
-                        </p>
-                    </div>
-
-                    <footer>
-                        <p class="signature">Att: Xavi ✨</p>
-                    </footer>
-                </div>
+            <div class="card-body">
+                <p class="message">
+                    Este es un día muy especial porque naciste tú, Nat. Me alegra mucho ser tu amigo; te aprecio demasiado.
+                </p>
+                <p class="message">
+                    Aunque me hubiese gustado ser un amigo más presente para ti, las circunstancias me lo impidieron. Aun así, siempre te he llevado en mi corazón y te he admirado como la gran amiga que eres.
+                </p>
+                <p class="message">
+                    Siempre estaré orgulloso de ti, bro. Se te quiere mucho y quiero que sepas que siempre puedes contar conmigo.
+                </p>
+                <p class="message" style="font-weight: 400; color: var(--accent-light);">
+                    ¡Espero que cumplas muchos años más y que todo lo que te propongas se haga realidad!
+                </p>
             </div>
+
+            <footer>
+                <p class="signature">Att: Xavi ✨</p>
+            </footer>
         </div>
     </main>
 
@@ -350,40 +292,37 @@
         const video = document.getElementById('birthday-video');
         const skipBtn = document.getElementById('skip-btn');
         const mainContent = document.getElementById('main-content');
+        const music = document.getElementById('bg-music');
 
-        // Start Experience
+        // Iniciar Experiencia
         startBtn.addEventListener('click', () => {
-            splash.classList.remove('active');
+            splash.style.display = 'none';
             videoContainer.classList.add('active');
-            video.play();
+            video.play().catch(e => console.log("Error al reproducir video:", e));
         });
 
-        // Transition to Card when video ends
-        video.onended = () => {
-            showCard();
-        };
-
-        // Skip Button
-        skipBtn.addEventListener('click', () => {
-            video.pause();
-            showCard();
-        });
+        // Transición a carta
+        video.onended = () => { showCard(); };
+        skipBtn.addEventListener('click', () => { showCard(); });
 
         function showCard() {
+            video.pause();
             videoContainer.classList.remove('active');
             mainContent.classList.remove('hidden');
-            mainContent.classList.add('active');
+            setTimeout(() => {
+                mainContent.classList.add('active');
+                music.play().catch(e => console.log("La música requiere interacción"));
+            }, 100);
             createParticles();
         }
 
-        // Simple CSS Particles creation
         function createParticles() {
             const container = document.getElementById('particles');
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 40; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
                 particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDelay = Math.random() * 8 + 's';
                 particle.style.opacity = Math.random();
                 container.appendChild(particle);
             }
